@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FM Storage — Fiskal Modullar Hisobi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg class="brand-mark" width="34" height="34" viewBox="0 0 40 40" fill="none" aria-label="FM Storage logotipi" role="img">
+          <path d="M7.5 10.5 20 4l12.5 6.5L20 17 7.5 10.5Z" fill="white" fill-opacity=".96"/>
+          <path d="m7.5 16.3 12.5 6.5 12.5-6.5M7.5 22.1 20 28.6l12.5-6.5" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".76"/>
+          <path d="M10.2 35v-7.1h5.6M10.2 31.2h4.6M19 35v-7.1l3.2 4.2 3.2-4.2V35" transform="translate(2 1)" stroke="white" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>FM Storage</h1>
+        <span>Fiskal modullar va adapterlar hisobi</span>
+      </div>
+    </div>
+    <nav class="tabs-nav">
+      <button class="tab-btn active" data-tab="asosiy">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        Asosiy vositalar
+      </button>
+      <button class="tab-btn" data-tab="hududiy">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        Hududiy bo'limi
+      </button>
+      <button class="tab-btn" data-tab="diller">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Diller
+      </button>
+      <button class="tab-btn" data-tab="ombor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M3.3 7 12 12l8.7-5"/><path d="M12 22V12"/></svg>
+        Ombor
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- ASOSIY -->
+  <section id="tab-asosiy" class="tab-panel active">
+    <div class="panel-head">
+      <h2>Asosiy vositalar</h2>
+      <p>Yuborilgan va ombordagi fiskal modullar bo'yicha umumiy statistika</p>
+    </div>
+
+    <div class="stats-group">
+      <div class="group-label">
+        <span class="dot dot-blue"></span> Yuborilgan qurilmalar
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card blue">
+          <div class="stat-top">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="12" height="12" rx="2"/><path d="M7 11h4v4H7zM6 4v3m6-3v3M6 19v2m6-2v2M1 10h2m-2 6h2m12-6h2"/><path d="m16 4 5 5m0-5v5h-5"/></svg>
+            </div>
+            <span class="stat-badge">Jami</span>
+          </div>
+          <div class="stat-value" id="valSentFM">0</div>
+          <div class="stat-label">Jami yuborilgan FM</div>
+          <div class="stat-sub" id="subSentFM">Hududiy + Diller</div>
+        </div>
+        <div class="stat-card indigo">
+          <div class="stat-top">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v5m4-5v5M5 8h8v3a4 4 0 0 1-4 4v0a4 4 0 0 1-4-4V8Z"/><path d="M9 15v5h4"/><path d="m16 12 5-5m-5 0h5v5"/></svg>
+            </div>
+            <span class="stat-badge">Jami</span>
+          </div>
+          <div class="stat-value" id="valSentAdapter">0</div>
+          <div class="stat-label">Jami yuborilgan Adapter</div>
+          <div class="stat-sub">Barcha hudud va dillerlar</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-group">
+      <div class="group-label">
+        <span class="dot dot-emerald"></span> Ombordagi qoldiq
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card emerald">
+          <div class="stat-top">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 7 8-4 8 4-8 4-8-4Z"/><path d="m4 12 8 4 8-4M4 17l8 4 8-4"/><path d="M12 11v5"/></svg>
+            </div>
+            <span class="stat-badge light">Qoldiq</span>
+          </div>
+          <div class="stat-value" id="valStockFM">0</div>
+          <div class="stat-label">Jami ombordagi FM</div>
+          <div class="stat-sub">Omborda mavjud</div>
+        </div>
+        <div class="stat-card teal">
+          <div class="stat-top">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="10" height="12" rx="2"/><path d="M6.5 10h3M8 8.5v3"/><path d="M13 12h2a3 3 0 0 1 3 3v1"/><path d="M16 16h4v3a2 2 0 0 1-2 2v0a2 2 0 0 1-2-2v-3ZM17 13v3m2-3v3"/></svg>
+            </div>
+            <span class="stat-badge light">Qoldiq</span>
+          </div>
+          <div class="stat-value" id="valStockAdapter">0</div>
+          <div class="stat-label">Jami ombordagi Adapter</div>
+          <div class="stat-sub">Omborda mavjud</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-group">
+      <div class="group-label">
+        <span class="dot dot-amber"></span> Dalolatnomalar
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card amber">
+          <div class="stat-top">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="m8 15 2.2 2.2L16 11.5"/></svg>
+            </div>
+            <span class="stat-badge success">Mavjud</span>
+          </div>
+          <div class="stat-value" id="valDalolatnoma">0</div>
+          <div class="stat-label">Dalolatnoma soni</div>
+          <div class="stat-sub">Fayl yuklangan yozuvlar</div>
+        </div>
+        <div class="stat-card rose">
+          <div class="stat-top">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M12 12v4"/><circle cx="12" cy="19" r=".7" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <span class="stat-badge danger">Kutilmoqda</span>
+          </div>
+          <div class="stat-value" id="valDalolatnomaMissing">0</div>
+          <div class="stat-label">Yuborilmagan dalolatnoma soni</div>
+          <div class="stat-sub">Faylsiz yozuvlar</div>
+        </div>
+      </div>
+    </div>
+
+
+
+  </section>
+
+  <!-- HUDUDIY -->
+  <section id="tab-hududiy" class="tab-panel">
+    <div class="panel-head row">
+      <div>
+        <h2>Hududiy bo'limi</h2>
+        <p>Viloyat va tumanlar bo'yicha FM / Adapter taqsimoti</p>
+      </div>
+      <button class="btn btn-primary" id="btnAddHududiy">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Qo'shish
+      </button>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
+        <input type="text" id="searchHududiy" placeholder="Hudud, FM soni bo'yicha qidirish...">
+      </div>
+      <select id="filterHududiy" class="select">
+        <option value="all">Barcha sanalar</option>
+        <option value="withFile">Faqat dalolatnoma bor</option>
+        <option value="withoutFile">Faqat dalolatnoma yo'q</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table" id="tableHududiy">
+        <thead>
+          <tr>
+            <th style="width:48px">#</th>
+            <th>Hudud nomi</th>
+            <th>FM soni</th>
+            <th>Adapter soni</th>
+            <th>Sana</th>
+            <th>Dalolatnoma</th>
+            <th style="width:150px">Amallar</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyHududiy"></tbody>
+      </table>
+      <div class="empty" id="emptyHududiy">
+        <div class="empty-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h4>Ma'lumot yo'q</h4>
+        <p>Hududiy bo'lim uchun yozuv qo'shing</p>
+        <button class="btn btn-primary btn-sm" onclick="document.getElementById('btnAddHududiy').click()">Birinchi yozuvni qo'shish</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DILLER -->
+  <section id="tab-diller" class="tab-panel">
+    <div class="panel-head row">
+      <div>
+        <h2>Diller</h2>
+        <p>Korxonalar va STIR bo'yicha taqsimot</p>
+      </div>
+      <button class="btn btn-primary" id="btnAddDiller">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Qo'shish
+      </button>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
+        <input type="text" id="searchDiller" placeholder="Korxona, STIR, FM soni bo'yicha qidirish...">
+      </div>
+      <select id="filterDiller" class="select">
+        <option value="all">Barcha sanalar</option>
+        <option value="withFile">Faqat dalolatnoma bor</option>
+        <option value="withoutFile">Faqat dalolatnoma yo'q</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table" id="tableDiller">
+        <thead>
+          <tr>
+            <th style="width:48px">#</th>
+            <th>Korxona nomi</th>
+            <th>STIR</th>
+            <th>FM soni</th>
+            <th>Adapter soni</th>
+            <th>Sana</th>
+            <th>Dalolatnoma</th>
+            <th style="width:150px">Amallar</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyDiller"></tbody>
+      </table>
+      <div class="empty" id="emptyDiller">
+        <div class="empty-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h4>Ma'lumot yo'q</h4>
+        <p>Diller uchun yozuv qo'shing</p>
+        <button class="btn btn-primary btn-sm" onclick="document.getElementById('btnAddDiller').click()">Birinchi yozuvni qo'shish</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- OMBOR -->
+  <section id="tab-ombor" class="tab-panel">
+    <div class="panel-head row">
+      <div>
+        <h2>Ombor</h2>
+        <p>Ombordagi FM va Adapter qoldig'i — FM yoki Adapter yoki ikkalasi</p>
+      </div>
+      <button class="btn btn-primary" id="btnAddOmbor">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Qo'shish
+      </button>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
+        <input type="text" id="searchOmbor" placeholder="FM soni, adapter yoki sana bo'yicha qidirish...">
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table" id="tableOmbor">
+        <thead>
+          <tr>
+            <th style="width:48px">#</th>
+            <th>FM soni</th>
+            <th>Adapter soni</th>
+            <th>Sana</th>
+            <th style="width:130px">Amallar</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyOmbor"></tbody>
+      </table>
+      <div class="empty" id="emptyOmbor">
+        <div class="empty-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M3.3 7 12 12l8.7-5"/><path d="M12 22V12"/></svg>
+        </div>
+        <h4>Ma'lumot yo'q</h4>
+        <p>Omborga FM yoki Adapter qo'shing</p>
+        <button class="btn btn-primary btn-sm" onclick="document.getElementById('btnAddOmbor').click()">Birinchi yozuvni qo'shish</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- MODAL FORM -->
+<div class="modal-overlay" id="modalForm">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalFormTitle">Yozuv qo'shish</h3>
+      <button class="icon-btn" id="btnCloseModal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <form id="formEntry">
+      <input type="hidden" id="fieldId">
+      <input type="hidden" id="fieldType">
+      <!-- Hududiy field -->
+      <div class="form-group" id="groupHudud">
+        <label>Hudud <span class="req">*</span></label>
+        <input type="text" id="fieldHudud" placeholder="Masalan: Toshkent viloyati, Samarqand">
+      </div>
+      <!-- Diller fields -->
+      <div class="form-group" id="groupKorxona" style="display:none">
+        <label>Korxona nomi <span class="req">*</span></label>
+        <input type="text" id="fieldKorxona" placeholder="Masalan: MCHJ 'Example'">
+      </div>
+      <div class="form-group" id="groupStir" style="display:none">
+        <label>STIR <span class="req">*</span></label>
+        <input type="text" id="fieldStir" placeholder="Masalan: 123456789" maxlength="14">
+      </div>
+
+      <div class="form-group" id="groupFM">
+        <label>FM soni <span class="req" id="labelFMReq">*</span> <span class="hint" id="hintFM">— vergul bilan bir nechta raqam kiritish mumkin</span></label>
+        <textarea id="fieldFM" rows="2" placeholder="Masalan: FM001, FM002, FM003 yoki 001 002 003"></textarea>
+        <div class="field-count" id="fmCountHint">0 ta FM aniqlandi</div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group" id="groupAdapter">
+          <label>Adapter soni <span class="req" id="labelAdapterReq">*</span></label>
+          <input type="number" id="fieldAdapter" min="0" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label>Sana <span class="req">*</span></label>
+          <input type="date" id="fieldSana">
+        </div>
+      </div>
+
+      <div class="form-group" id="groupFile">
+        <label>Dalolatnoma fayli <span class="hint">— PDF, JPG, PNG</span></label>
+        <div class="file-drop" id="fileDrop">
+          <input type="file" id="fieldFile" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" hidden>
+          <div class="file-drop-inner" id="fileDropInner">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="18"/><polyline points="9 15 12 12 15 15"/></svg>
+            <span id="fileNameLabel">Faylni tanlang yoki shu yerga tashlang</span>
+            <small>JPG, PNG, PDF — 10MB gacha</small>
+          </div>
+          <div class="file-preview" id="filePreview" style="display:none">
+            <div class="file-preview-info">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="1.7"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span id="filePreviewName"></span>
+              <small id="filePreviewSize"></small>
+            </div>
+            <button type="button" class="icon-btn small" id="btnRemoveFile">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="btnCancelModal">Bekor qilish</button>
+        <button type="submit" class="btn btn-primary">Saqlash</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL DETAILS -->
+<div class="modal-overlay" id="modalDetails">
+  <div class="modal modal-lg">
+    <div class="modal-head">
+      <h3 id="detailsTitle">Batafsil</h3>
+      <button class="icon-btn" id="btnCloseDetails">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="details-body" id="detailsBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
